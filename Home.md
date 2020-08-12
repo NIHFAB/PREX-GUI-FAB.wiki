@@ -247,10 +247,46 @@ while (L_state == 'rec' or R_state == 'rec') and buttons_state == 'on':
         pass
 ```
 
+Later in the while loop, a piece of code checks to see if the communication is finished (noted by some 'end character'), after which the data is split using the delimiter. 
+
+```
+    # === checks for end_string (end communication) and prints ====
+    if end_string in received_data_L and L_state != 'fin':
+        # send text to it's respective locations
+        main.update()
+
+        # splits lines into the 8 different data types being received
+        data2SaveLL = received_data_L.split("\t")
+
+        try:  # pushes samples to LSL
+            data2SaveLL_Floats = [float(i) for i in data2SaveLL]  # converts a list of strings to floats
+            outlet_LL.push_sample(data2SaveLL_Floats)
+        except ValueError:
+            trial_stop_L = True
+            print("Ending trial...")
+
+        if prompt_char in received_data_L and end_string in received_data_L:
+            L_state = 'fin'
+
+        received_data_L = ""
+```
+
 ## 3. Save Data
 
-## 4a. Display Data (Python GUI)
+In addition to parsing the data, the previous lines of code also save the data by pushing each piece to Lab Streaming Layer. Let's focus in on just a few lines of code:
 
-## 4b. Display Data (Backend)
+```
+# splits lines into the 8 different data types being received
+data2SaveLL = received_data_L.split("\t")
 
+try:  # pushes samples to LSL
+    data2SaveLL_Floats = [float(i) for i in data2SaveLL]  # converts a list of strings to floats
+    outlet_LL.push_sample(data2SaveLL_Floats)
+```
+
+These 4 lines do some really important work. First, .split() divided up the variable received_data_L (the string of all data received thus far) into a list. Then the code using a for loop to convert each string into a float. Lastly, the code pushes each float value into a stream of LSL, in this case, the outlet_LL stream. 
+
+## 4. Display Data (Backend)
+
+Lastly, data can be pulled from that LSL stream by a separate plotting application. Our implementation uses a C# interface designed in Unity, but any sort of plotting could be used. Visit the LSL page for more details. 
 
