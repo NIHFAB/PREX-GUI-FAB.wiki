@@ -199,6 +199,27 @@ And at long last, kp_torq_s, or the 'P Gain' is assigned on the microcontroller.
 
 ## 1. Write Data to Pin
 
+In tandem with a Bluetooth modem, such as a BlueSMiRF, sending data over bluetooth from a micro-controller is relatively straightforward. In our implementation, we use a catch-all function to print to Bluetooth and serial ports at the same time:
+
+```
+void allprintln(String s) {
+ Serial.println(s);
+  BLE.print(s); BLE.print("\n");
+}
+void allprint(String s) {
+ Serial.print(s);
+  BLE.print(s); //BLE.print("\n");
+}
+``` 
+
+Inside of a while loop, allprint() is called to send every piece of information, followed by a delimiter. For example:
+
+```
+while (entry != STOP) {
+  allprint(a_variable); allprint("\t");
+}
+```
+
 ## 2. Receive and Parse Data (Python)
 
 ## 3. Save Data
