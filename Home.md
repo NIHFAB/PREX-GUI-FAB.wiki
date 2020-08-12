@@ -222,6 +222,31 @@ while (entry != STOP) {
 
 ## 2. Receive and Parse Data (Python)
 
+In the Python code, when the user presses the "Start Trial" button, the function receive_and_save_data() is called, which calls a function depending on if serial USB or Bluetooth communication is being used. In the case of Bluetooth data, receive_ble_data_and_send2LSL() is called, which contains a while loop that constantly looks for data:
+
+```
+while (L_state == 'rec' or R_state == 'rec') and buttons_state == 'on':
+    # L & R states are changed by finding end communication characters; buttons_state is changed by 'stop' button
+    main.update()
+
+    # === receiving & decoding of data ====
+    try:  # this statement should pass the .recv() call if .recv() receives 0 bytes.
+        data_L = client_socket.recv(size)  # limits buffer size to 1 byte: controls data flow since whatever
+        data_L = data_L.decode('utf-8')  # decodes characters according to utf-8
+        received_data_L = received_data_L + data_L  # adds up characters until newline character is received
+
+    except OSError as err:
+        pass
+
+    try:  # this statement should pass the .recv() call if it receives 0 bytes
+        data_R = client_socket1.recv(size)
+        data_R = data_R.decode('utf-8')
+        received_data_R = received_data_R + data_R
+
+    except OSError as err:
+        pass
+```
+
 ## 3. Save Data
 
 ## 4a. Display Data (Python GUI)
