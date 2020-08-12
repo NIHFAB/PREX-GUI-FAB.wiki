@@ -284,7 +284,7 @@ try:  # pushes samples to LSL
     outlet_LL.push_sample(data2SaveLL_Floats)
 ```
 
-These 4 lines do some really important work. First, .split() divides up the variable 'received_data_L' (the string of all data received thus far) into a list. Then the code using a for loop to convert each string into a float. Lastly, the code pushes each float value into a stream of LSL, in this case, the outlet_LL stream. 
+These 4 lines do some really important work. First, .split() divides up the variable 'received_data_L' (the string of all data received thus far) into a list. Then the code using a for loop to convert each string in that list into a float. Lastly, the code pushes each float value into a stream of LSL, in this case, the outlet_LL stream. 
 
 ## 4. Display Data (Backend)
 
