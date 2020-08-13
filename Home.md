@@ -7,7 +7,7 @@
 
 # Overview
 
-Before using the code in this repository on a project, it is helpful to understand how information flows in the code. First, let’s look at how data might travel from the graphical user interface (GUI) to an embedded microcontroller (i.e. a Teensy or Arduino).
+Before using the code in this repository on a project, it is helpful to understand how information flows in the code. First, let’s look at how data might travel from the graphical user interface (GUI) to an embedded microcontroller (i.e. a Teensy or Arduino). Then we'll see how data travels in the opposite direction, from the microcontroller back to the GUI. 
 
 # Data Transfer from GUI to Microcontroller
 
