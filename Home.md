@@ -292,7 +292,34 @@ try:  # pushes samples to LSL
     outlet_LL.push_sample(data2SaveLL_Floats)
 ```
 
-These 4 lines do some really important work. First, .split() divides up the variable 'received_data_L' (the string of all data received thus far) into a list. Then the code using a for loop to convert each string in that list into a float. Lastly, the code pushes each float value into a stream of LSL, in this case, the outlet_LL stream. 
+These 4 lines do some really important work. First, .split() divides up the variable 'received_data_L' (the string of all data received thus far) into a list. Then the code using a for loop to convert each string in that list into a float. Lastly, the code pushes each float value into a stream of LSL, in this case, the outlet_LL stream. This stream will be shown as a variable in the LSL control panel. Check the checkbox next to this stream and select the directory and name the file properly where you'd like to save this data. Then click start button in the panel to start data saving. Click stop button in the panel to stop data saving.
+
+Data will be saved in .xdf format and can be extracted using Matlab, here is an exemplary script to extract the data using load_xdf function.
+
+```
+exo_trigger = load_xdf('trial1_condition1.xdf');
+
+%left exoskeleton leg
+exo_left_data = exo_trigger{1,1}.time_series;
+exo_left_time = exo_trigger{1,1}.time_stamps(1,:) - exo_trigger{1,1}.time_stamps(1,1);
+exo_left_trigger = exo_left_data(1,:);
+exo_left_angle = exo_left_data(2,:);
+exo_left_torq = exo_left_data(3,:);
+exo_left_fsr = exo_left_data(4,:);
+exo_left_fsm_state = exo_left_data(6,:);
+exo_left_torq_set = exo_left_data(7,:);
+
+%right exoskeleton leg
+exo_right_data = exo_trigger{1,2}.time_series;
+exo_right_time = exo_trigger{1,2}.time_stamps(1,:) - exo_trigger{1,2}.time_stamps(1,1);
+exo_right_trigger = exo_right_data(1,:);
+exo_right_angle = exo_right_data(2,:);
+exo_right_torq = exo_right_data(3,:);
+exo_right_fsr = exo_right_data(4,:);
+exo_right_fsm_state = exo_right_data(6,:);
+exo_right_torq_set = exo_right_data(7,:);
+
+```
 
 ## 4. Display Data (Backend)
 
