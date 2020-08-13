@@ -2,8 +2,10 @@
 
 ## Table of Contents
 * [Overview](#Overview)
-* [Data Transfer from GUI to Microcontroller](#gui-2-mc)
+* [Data Transfer from GUI to Microcontroller](#Data-Transfer-from-GUI-to-Microcontroller)
 * [Data Transfer from Microcontroller to GUI](#mc-2-gui)
+
+# Overview
 
 Before using the code in this repository on a project, it is helpful to understand how information flows in the code. First, let’s look at how data might travel from the graphical user interface (GUI) to an embedded microcontroller (i.e. a Teensy or Arduino).
 
