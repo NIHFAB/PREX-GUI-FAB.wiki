@@ -17,7 +17,7 @@ Say the user wants to send a single numerical value to a Teensy microcontroller 
 
 Suppose the user needs a text entry widget to enter a value, and additional text identifying what the entry widget is for. Here’s an example of what that looks like in the GUI:
 
-![Image of PGain Button + Text](https://github.com/NIHFAB/PREX-GUI-FAB/blob/master/images4rm/pgain.png)
+![Image of PGain Button + Text](https://github.com/NIHFAB/PREX-GUI-FAB/blob/master/images4wiki/pgain.png)
 
 In Python, a library called Tkinter is used to produce widgets like this for a GUI. For more information on the Tkinter library, see the Software Installation section for a link to further documentation. Here’s what the text entry widget looks like in Python code:
 
@@ -43,7 +43,7 @@ The ‘Label’ class is instantiated as “pLabel” and is told where to appea
 
 Next, the user needs a way to tell the software to send the data (a P Gain of 425) to the microcontroller. This is accomplished with a button, in this case, the ‘Set Gains’ button:
 
-![Image of Set Gains Button](https://github.com/NIHFAB/PREX-GUI-FAB/blob/master/images4rm/setgains.png)
+![Image of Set Gains Button](https://github.com/NIHFAB/PREX-GUI-FAB/blob/master/images4wiki/setgains.png)
 
 Here’s what that looks like in code, again using the Tkinter library:
 
