@@ -3,7 +3,7 @@
 ## Table of Contents
 * [Overview](#Overview)
 * [Data Transfer from GUI to Microcontroller](#Data-Transfer-from-GUI-to-Microcontroller)
-* [Data Transfer from Microcontroller to GUI](#mc-2-gui)
+* [Data Transfer from Microcontroller to GUI](#Data-Transfer-from-Microcontroller-to-GUI)
 
 # Overview
 
