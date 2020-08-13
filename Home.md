@@ -294,7 +294,7 @@ try:  # pushes samples to LSL
 
 These 4 lines do some really important work. First, .split() divides up the variable 'received_data_L' (the string of all data received thus far) into a list. Then the code using a for loop to convert each string in that list into a float. Lastly, the code pushes each float value into a stream of LSL, in this case, the outlet_LL stream. This stream will be shown as a variable in the LSL control panel. Check the checkbox next to this stream and select the directory and name the file properly where you'd like to save this data. Then click start button in the panel to start data saving. Click stop button in the panel to stop data saving.
 
-Data will be saved in .xdf format and can be extracted using Matlab, here is an exemplary script to extract the data using load_xdf function.
+Data will be saved in .xdf format and can be extracted using Matlab, here is an exemplary matlab script to extract the data using [load_xdf function](https://github.com/NIHFAB/PREX-GUI-FAB/blob/master/load_xdf.m).
 
 ```
 exo_trigger = load_xdf('trial1_condition1.xdf');
